@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CYBER ARCADE 100</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">CA</span><div><b>CYBER ARCADE 100</b><small>100 PLAYABLE ARCADE CHALLENGES</small></div></div>
+  <div class="top-right"><span class="online-dot"></span> ARCADE ONLINE</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">THE ULTIMATE MINI-GAME HUB</div>
+    <h1>PLAY <span>WITHOUT LIMITS.</span></h1>
+    <p>100 arcade challenges. Ten game styles. One place to play.</p>
+    <div class="stats"><div><b id="gameCount">100</b><small>GAMES</small></div><div><b>10</b><small>GAME STYLES</small></div><div><b id="playedCount">0</b><small>SESSIONS</small></div></div>
+  </section>
+
+  <section class="ad-slot" id="adSlot">
+    <div><span class="ad-label">ADVERTISEMENT</span><b>Your ad can appear here</b><small>Connect an advertising provider to display real ads.</small></div>
+    <span class="ad-clock" id="adClock">Next ad in 10:00</span>
+  </section>
+
+  <section class="toolbar">
+    <div><h2>GAME LIBRARY</h2><p>Choose a challenge and beat your best score.</p></div>
+    <input id="search" type="search" placeholder="Search 100 games..." aria-label="Search games">
+  </section>
+  <nav class="filters" id="filters"></nav>
+  <section class="game-grid" id="gameGrid"></section>
+  <p class="footnote">Made for fun. Game progress is kept in this browser session only.</p>
+</main>
+
+<div class="modal hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="game-window">
+    <div class="game-head"><div><span class="eyebrow" id="gameCategory">ARCADE GAME</span><h2 id="modalTitle">Game title</h2></div><button class="close" id="closeGame" aria-label="Close game">×</button></div>
+    <div class="game-info"><span id="gameInstruction">Instructions</span><span id="gameScore">Score: 0</span></div>
+    <div class="play-area" id="playArea"></div>
+    <div class="game-actions"><button class="primary" id="restartGame">RESTART</button><span id="gameMessage">Ready when you are.</span></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="adToast">
+  <div class="toast-box"><span class="ad-label">ADVERTISEMENT</span><h3>Take a quick break!</h3><p>This is an ad placeholder. Connect an ad network to show sponsored content.</p><button class="primary" id="dismissAd">CONTINUE PLAYING</button></div>
+</div>
+
+<script src="{{ url_for('static', filename='games.js') }}"></script>
+</body>
+</html>
